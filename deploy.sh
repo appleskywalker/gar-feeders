@@ -43,12 +43,16 @@ echo "   ✅ build artifacts present"
 
 echo ""
 echo "▶ Step 5/5: Restarting PM2 (gar-feeders on :3020)..."
+# pm2 reads env from the shell at start time, not from --env flags.
+# Export PORT/HOSTNAME so standalone/server.js picks them up.
+export PORT=3020
+export HOSTNAME=0.0.0.0
 if pm2 describe gar-feeders > /dev/null 2>&1; then
-  pm2 restart gar-feeders --update-env
-else
-  pm2 start .next/standalone/server.js --name gar-feeders --env PORT=3020 --env HOSTNAME=0.0.0.0
-  pm2 save
+  # Rebuild env fully — standalone/server.js reads PORT once at boot.
+  pm2 delete gar-feeders || true
 fi
+pm2 start .next/standalone/server.js --name gar-feeders
+pm2 save
 echo "   ✅ gar-feeders is online"
 
 echo ""
