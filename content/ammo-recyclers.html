@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ammo Recyclers — We Recycle What the Range Leaves Behind | G.A. Rittenhouse</title>
+<meta name="description" content="We recycle the whole stream a range leaves behind — spent brass, steel and aluminum cases, lead, and the live rounds mixed in. Picked up, sorted, demilled, and melted in our own Houston furnace. Buy outright or toll. Gulf Coast next-day, nationwide.">
+<link rel="canonical" href="https://ammo-recyclers.com/">
+<link rel="icon" href="https://gar-usa.com/shared/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#E8EBEA;          /* cool concrete */
+    --panel:#F5F7F6;       /* off-white card */
+    --ink:#122019;         /* deep green-ink */
+    --muted:#5C6B64;
+    --line:#D3D9D6;
+    --teal:#0E8C78;        /* reclaim teal — the single accent */
+    --teal-dk:#0A5F52;
+    --teal-ink:#0A2E27;
+    --radius:18px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Hanken Grotesk',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,.display{font-family:'Sora',system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .btn{display:inline-flex;align-items:center;gap:.5em;background:var(--teal);color:#fff;font-family:'Sora',sans-serif;font-weight:600;font-size:1rem;padding:15px 26px;border-radius:999px;text-decoration:none;transition:.2s;border:0;cursor:pointer}
+  .btn:hover{background:var(--teal-dk);transform:translateY(-2px)}
+  .btn.ghost{background:transparent;color:var(--teal-dk);border:1.5px solid var(--teal)}
+  .btn.ghost:hover{background:rgba(14,140,120,.08);transform:translateY(-2px)}
+  .btn.light{background:#fff;color:var(--teal-ink)}
+  .btn.light:hover{background:#eafaf5}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;background:rgba(232,235,234,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .nav-in img{height:34px;width:auto;display:block}
+  .nav-cta{font-family:'Sora',sans-serif;font-weight:600;font-size:.95rem;color:var(--teal-dk);text-decoration:none;display:inline-flex;align-items:center;gap:.4em}
+  .nav-cta .dot{width:8px;height:8px;border-radius:50%;background:var(--teal)}
+
+  /* HERO */
+  .hero{padding:72px 0 64px}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+  .eyebrow{font-family:'Sora',sans-serif;font-weight:600;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--teal-dk);display:flex;align-items:center;gap:10px;margin-bottom:22px}
+  .eyebrow::before{content:"";width:34px;height:2px;background:var(--teal)}
+  h1{font-size:clamp(2.6rem,5.6vw,4.3rem);font-weight:800}
+  h1 em{font-style:normal;color:var(--teal-dk)}
+  .hero p.lede{font-size:1.18rem;color:var(--muted);margin:24px 0 32px;max-width:36ch}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .trust{display:flex;gap:26px;margin-top:30px;flex-wrap:wrap}
+  .trust div{font-size:.9rem;color:var(--muted)}
+  .trust b{display:block;font-family:'Sora',sans-serif;font-weight:700;font-size:1.05rem;color:var(--ink);letter-spacing:-.01em}
+
+  /* LOOP RING */
+  .ring-card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:30px;box-shadow:0 24px 48px -28px rgba(10,47,39,.4)}
+  .ring-card h4{font-family:'Sora',sans-serif;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);text-align:center;margin-bottom:10px}
+  .ring-svg{display:block;width:100%;height:auto}
+  .ring-node{font-family:'Sora',sans-serif;font-weight:600;font-size:12.5px;fill:var(--ink)}
+  .ring-sub{font-size:11px;fill:var(--muted)}
+  .ring-center{font-family:'Sora',sans-serif;font-weight:800;fill:var(--teal-dk)}
+  .ring-center-sub{font-size:11px;fill:var(--muted);font-family:'Hanken Grotesk',sans-serif}
+
+  section{padding:72px 0}
+  .kicker{font-family:'Sora',sans-serif;font-weight:600;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--teal-dk);margin-bottom:14px}
+  h2{font-size:clamp(1.9rem,3.6vw,2.7rem);font-weight:700}
+  .section-lede{font-size:1.1rem;color:var(--muted);max-width:60ch;margin-top:16px}
+
+  /* STREAM CARDS */
+  .stream{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
+  .scard{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--teal);border-radius:14px;padding:24px 22px}
+  .scard .mat{font-family:'Sora',sans-serif;font-weight:700;font-size:1.15rem;margin-bottom:6px}
+  .scard p{font-size:.92rem;color:var(--muted)}
+  .scard .tag{display:inline-block;margin-top:14px;font-family:'Sora',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-dk);background:rgba(14,140,120,.1);padding:4px 10px;border-radius:999px}
+
+  /* SPLIT */
+  .split{background:var(--teal-ink);color:#eafaf5;border-radius:26px;overflow:hidden;display:grid;grid-template-columns:1.1fr .9fr}
+  .split-copy{padding:56px 48px}
+  .split-copy .kicker{color:#5fd6bf}
+  .split-copy h2{color:#fff;font-size:clamp(1.8rem,3.2vw,2.4rem)}
+  .split-copy p{color:#b9d6ce;margin-top:18px;font-size:1.06rem}
+  .split-copy ul{list-style:none;margin-top:22px;display:grid;gap:12px}
+  .split-copy li{display:flex;gap:12px;align-items:flex-start;color:#dcefe9;font-size:1rem}
+  .split-copy li svg{flex:none;margin-top:3px}
+  .split-img{background-size:cover;background-position:center;min-height:380px}
+
+  /* STEPS */
+  .steps{counter-reset:step;display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:48px;border-top:2px solid var(--teal)}
+  .step{position:relative;padding:28px 22px 8px;border-right:1px solid var(--line)}
+  .step:last-child{border-right:0}
+  .step .n{font-family:'Sora',sans-serif;font-weight:800;font-size:.85rem;color:var(--teal-dk);letter-spacing:.1em}
+  .step h3{font-size:1.2rem;margin:10px 0 8px;font-weight:700}
+  .step p{font-size:.92rem;color:var(--muted)}
+
+  /* PAID */
+  .paid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-top:44px}
+  .paid .pc{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:30px 26px}
+  .paid .pc.feature{background:var(--ink);color:#eafaf5}
+  .paid .pc h3{font-family:'Sora',sans-serif;font-size:1.25rem;font-weight:700;margin-bottom:10px}
+  .paid .pc.feature h3{color:#fff}
+  .paid .pc p{font-size:.96rem;color:var(--muted)}
+  .paid .pc.feature p{color:#b9d6ce}
+  .paid .pc .opt{font-family:'Sora',sans-serif;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-dk);margin-bottom:12px}
+  .paid .pc.feature .opt{color:#5fd6bf}
+
+  /* WHO */
+  .who{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:40px}
+  .who .wrow{display:flex;gap:16px;align-items:baseline;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+  .who .wn{font-family:'Sora',sans-serif;font-weight:800;color:var(--teal);font-size:1rem}
+  .who .wt b{font-family:'Sora',sans-serif;font-size:1.05rem}
+  .who .wt p{font-size:.92rem;color:var(--muted);margin-top:3px}
+
+  /* NOTE */
+  .note{background:var(--panel);border:1px dashed var(--teal);border-radius:16px;padding:26px 30px;margin-top:40px;display:flex;gap:18px;align-items:flex-start}
+  .note svg{flex:none;margin-top:2px}
+  .note b{font-family:'Sora',sans-serif}
+  .note p{color:var(--muted);font-size:.98rem;margin-top:4px}
+
+  /* CLOSER */
+  .closer{background:var(--teal-ink);color:#eafaf5;text-align:center;padding:84px 0}
+  .closer h2{color:#fff;font-size:clamp(2rem,4.2vw,3rem)}
+  .closer h2 em{font-style:normal;color:#5fd6bf}
+  .closer p{color:#b9d6ce;max-width:46ch;margin:18px auto 32px;font-size:1.12rem}
+
+  footer{background:#0a1512;color:#7f9a92;padding:40px 0;font-size:.86rem}
+  .foot-in{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+  .foot-in img{height:26px;opacity:.9}
+  footer a{color:#b9d6ce;text-decoration:none}
+
+  @media(max-width:860px){
+    .hero-grid,.split{grid-template-columns:1fr}
+    .stream,.paid{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    .step{border-bottom:1px solid var(--line)}
+    .who{grid-template-columns:1fr}
+    .split-copy{padding:40px 28px}
+    .split-img{min-height:240px}
+  }
+  @media(max-width:520px){
+    .stream,.paid{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    .trust{gap:18px}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <a href="https://gar-usa.com/"><img src="https://gar-usa.com/shared/logo-black.png" alt="G.A. Rittenhouse"></a>
+    <a class="nav-cta" href="#quote"><span class="dot"></span>Get a pickup quote</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Spent &rarr; sorted &rarr; reclaimed metal</div>
+      <h1>We recycle what the range <em>leaves behind.</em></h1>
+      <p class="lede">Brass, steel and aluminum cases, lead from the berm, and the live rounds mixed in — one crew picks it up, sorts it, and melts it in our own furnace.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#quote">Get a pickup quote &rarr;</a>
+        <a class="btn ghost" href="https://gar-usa.com/range-brass-recycling/">How it works</a>
+      </div>
+      <div class="trust">
+        <div><b>0 brokers</b>We are the smelter</div>
+        <div><b>Certified scales</b>You keep the tickets</div>
+        <div><b>Next-day</b>Gulf Coast &middot; nationwide</div>
+      </div>
+    </div>
+
+    <div class="ring-card">
+      <h4>The closed loop</h4>
+      <svg class="ring-svg" viewBox="0 0 360 300" role="img" aria-label="Spent casings are picked up, sorted, demilled and melted back into new metal.">
+        <defs>
+          <marker id="ah" markerWidth="9" markerHeight="9" refX="4.5" refY="4.5" orient="auto">
+            <path d="M1,1 L8,4.5 L1,8" fill="none" stroke="#0E8C78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+        <!-- loop arc -->
+        <circle cx="180" cy="150" r="104" fill="none" stroke="#D3D9D6" stroke-width="2"/>
+        <path d="M180 46 A104 104 0 0 1 180 254" fill="none" stroke="#0E8C78" stroke-width="2.4" marker-end="url(#ah)"/>
+        <path d="M180 254 A104 104 0 0 1 180 46" fill="none" stroke="#0E8C78" stroke-width="2.4" marker-end="url(#ah)"/>
+        <!-- center -->
+        <text x="180" y="146" text-anchor="middle" class="ring-center" font-size="19">1 company</text>
+        <text x="180" y="166" text-anchor="middle" class="ring-center-sub">pickup to ingot</text>
+        <!-- nodes -->
+        <g text-anchor="middle">
+          <circle cx="180" cy="46" r="6" fill="#0E8C78"/>
+          <text x="180" y="30" class="ring-node">PICK UP</text>
+
+          <circle cx="284" cy="150" r="6" fill="#0E8C78"/>
+          <text x="284" y="128" class="ring-node">SORT</text>
+          <text x="284" y="142" class="ring-sub">brass / steel / al</text>
+
+          <circle cx="180" cy="254" r="6" fill="#0E8C78"/>
+          <text x="180" y="278" class="ring-node">DEMIL</text>
+          <text x="180" y="291" class="ring-sub">live rounds popped</text>
+
+          <circle cx="76" cy="150" r="6" fill="#0E8C78"/>
+          <text x="76" y="128" class="ring-node">MELT</text>
+          <text x="76" y="142" class="ring-sub">our furnace</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<!-- STREAM -->
+<section style="padding-top:12px">
+  <div class="wrap">
+    <div class="kicker">The whole stream</div>
+    <h2>If it got shot, we&rsquo;ll take it.</h2>
+    <p class="section-lede">A range doesn&rsquo;t leave behind one clean material. It leaves a mixed pile — and we recover every part of it instead of marking the whole bucket down to its weakest metal.</p>
+    <div class="stream">
+      <div class="scard">
+        <div class="mat">Cartridge brass</div>
+        <p>Rifle and pistol brass — buckets, drums or gaylords of floor sweepings, mixed calibers and all.</p>
+        <span class="tag">Paid as brass</span>
+      </div>
+      <div class="scard">
+        <div class="mat">Steel &amp; aluminum</div>
+        <p>Steel and aluminum cases sorted out of the brass and bought separately — not dead weight dragging your price down.</p>
+        <span class="tag">Bought separately</span>
+      </div>
+      <div class="scard">
+        <div class="mat">Lead from the berm</div>
+        <p>While the crew is on site we can pull the lead from your berms and bullet traps — one visit, one company.</p>
+        <span class="tag">Recovered on site</span>
+      </div>
+      <div class="scard">
+        <div class="mat">Live rounds</div>
+        <p>Loaded and defective rounds in the bucket are run through our proprietary popping furnace. You get a certificate of destruction.</p>
+        <span class="tag">Demilled first</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPLIT: we are the smelter -->
+<section style="padding-top:12px">
+  <div class="wrap">
+    <div class="split">
+      <div class="split-copy">
+        <div class="kicker">No middle of the chain</div>
+        <h2>Most &ldquo;recyclers&rdquo; are a stop on the way to someone else&rsquo;s smelter.</h2>
+        <p>We&rsquo;re a Houston secondary smelter. Your metal doesn&rsquo;t pass through a broker on its way to a furnace — we <b>are</b> the furnace. That&rsquo;s margin that stays on your side of the deal.</p>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5fd6bf" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>No broker margin between your range and the melt</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5fd6bf" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Weighed on certified scales — you get the tickets</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5fd6bf" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>We buy retired equipment and scrap too — resell what has a second life, melt the rest</li>
+        </ul>
+      </div>
+      <div class="split-img" style="background-image:url('https://gar-usa.com/shared/img/gu-smelting-1600.webp')"></div>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section>
+  <div class="wrap">
+    <div class="kicker">Pickup to ingot</div>
+    <h2>Four steps, one company.</h2>
+    <div class="steps">
+      <div class="step"><div class="n">01</div><h3>Pick up</h3><p>We collect from your site — Gulf Coast usually within a day of scheduling, nationwide by arrangement. No fixed minimum.</p></div>
+      <div class="step"><div class="n">02</div><h3>Sort</h3><p>Brass, steel and aluminum are separated, because each is worth something different and you should be paid for each.</p></div>
+      <div class="step"><div class="n">03</div><h3>Demil</h3><p>Any live rounds go through our popping furnace before anything is melted. Certificate of destruction issued.</p></div>
+      <div class="step"><div class="n">04</div><h3>Melt</h3><p>Clean, sorted metal becomes feedstock in our own Houston furnace — or shipped back to you if you toll.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PAID -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="kicker">Two ways to get paid</div>
+    <h2>Sell it, or keep it and toll.</h2>
+    <div class="paid">
+      <div class="pc">
+        <div class="opt">Option A</div>
+        <h3>We buy it</h3>
+        <p>One price, paid on our scale tickets. Best when you want the metal gone and the money now.</p>
+      </div>
+      <div class="pc">
+        <div class="opt">Option B</div>
+        <h3>We toll it</h3>
+        <p>You keep ownership. We sort, demil and process it for a fee, and you get the recovered metal or its value back. Best on large, steady volumes.</p>
+      </div>
+      <div class="pc feature">
+        <div class="opt">Not sure?</div>
+        <h3>We&rsquo;ll price both</h3>
+        <p>Tell us roughly how much you have. We&rsquo;ll quote buy and toll and tell you which one pays you more.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="kicker">Who we work with</div>
+    <h2>If you generate spent metal, we&rsquo;ll take it off your yard.</h2>
+    <div class="who">
+      <div class="wrow"><span class="wn">01</span><div class="wt"><b>Indoor &amp; outdoor ranges</b><p>Buckets, drums or gaylords of floor sweepings — mixed calibers, mixed metals, dirt and all.</p></div></div>
+      <div class="wrow"><span class="wn">02</span><div class="wt"><b>Ammunition manufacturers</b><p>Rejected cases, off-spec loaded rounds, process scrap and line clean-outs.</p></div></div>
+      <div class="wrow"><span class="wn">03</span><div class="wt"><b>Law enforcement &amp; training</b><p>Qualification and training-range brass, with documented handling from pickup to melt.</p></div></div>
+      <div class="wrow"><span class="wn">04</span><div class="wt"><b>Scrap recyclers</b><p>Range brass you bought but don&rsquo;t want to sort or can&rsquo;t melt. We&rsquo;ll take it off your yard.</p></div></div>
+    </div>
+
+    <div class="note">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E8C78" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+      <div>
+        <b>Live rounds in the bucket? That&rsquo;s normal.</b>
+        <p>Just tell us on the form. Live and defective rounds are separated and run through our popping furnace before anything is melted — and you receive a certificate of destruction for them.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSER -->
+<section class="closer">
+  <div class="wrap">
+    <h2>Turn your spent pile <em>back into metal.</em></h2>
+    <p>Tell us roughly what you&rsquo;ve got. We&rsquo;ll schedule a pickup and price it buy or toll — whichever pays you more.</p>
+    <a class="btn light" href="#quote">Get a pickup quote &rarr;</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <img src="https://gar-usa.com/shared/logo-white.png" alt="G.A. Rittenhouse">
+    <div>Houston secondary smelters — we buy, resell and recycle. <a href="https://gar-usa.com/range-brass-recycling/">Range brass recycling &rarr;</a></div>
+  </div>
+</footer>
+
+
+<!-- GAR inquiry form (injected: posts to recoverable.app via same-origin /api/public proxy) -->
+<section id="quote" style="background:#18181A;color:#F4F1E8;padding:72px 20px;font-family:'Archivo',system-ui,-apple-system,sans-serif">
+  <div style="max-width:620px;margin:0 auto">
+    <div style="font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#E06A4E;margin-bottom:12px">Request a quote</div>
+    <h2 style="font-size:clamp(28px,4.3vw,42px);font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0 0 10px">Tell us what you have.</h2>
+    <p style="color:#C9C4B6;font-size:16px;margin:0 0 28px">We reply within two business days with next steps. No obligation.</p>
+    <form id="gar-quote-form" data-needs="brass" data-source="gar_feed_ammo_recyclers" autocomplete="on" style="display:grid;gap:14px">
+      <div style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label>Leave blank<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <input name="contactName" required placeholder="Full name *" style="width:100%;box-sizing:border-box;padding:13px 14px;background:#24242A;border:1px solid #3A3A40;border-radius:2px;color:#F4F1E8;font-family:inherit;font-size:15px">
+        <input name="companyName" placeholder="Company" style="width:100%;box-sizing:border-box;padding:13px 14px;background:#24242A;border:1px solid #3A3A40;border-radius:2px;color:#F4F1E8;font-family:inherit;font-size:15px">
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <input name="email" type="email" required placeholder="Email *" style="width:100%;box-sizing:border-box;padding:13px 14px;background:#24242A;border:1px solid #3A3A40;border-radius:2px;color:#F4F1E8;font-family:inherit;font-size:15px">
+        <input name="phone" type="tel" placeholder="Phone" style="width:100%;box-sizing:border-box;padding:13px 14px;background:#24242A;border:1px solid #3A3A40;border-radius:2px;color:#F4F1E8;font-family:inherit;font-size:15px">
+      </div>
+      <div style="display:grid;grid-template-columns:2fr 1fr;gap:14px">
+        <input name="siteCity" placeholder="City" style="width:100%;box-sizing:border-box;padding:13px 14px;background:#24242A;border:1px solid #3A3A40;border-radius:2px;color:#F4F1E8;font-family:inherit;font-size:15px">
+        <input name="siteState" placeholder="State" style="width:100%;box-sizing:border-box;padding:13px 14px;background:#24242A;border:1px solid #3A3A40;border-radius:2px;color:#F4F1E8;font-family:inherit;font-size:15px">
+      </div>
+      <textarea name="notes" rows="3" placeholder="What do you have? Type, condition, rough quantity…" style="width:100%;box-sizing:border-box;padding:13px 14px;background:#24242A;border:1px solid #3A3A40;border-radius:2px;color:#F4F1E8;font-family:inherit;font-size:15px;resize:vertical"></textarea>
+      <button type="submit" style="background:#C0372C;color:#fff;border:none;padding:15px 28px;font-family:inherit;font-weight:700;font-size:15px;letter-spacing:.02em;border-radius:2px;cursor:pointer;justify-self:start">Send my request &rarr;</button>
+    </form>
+    <div id="gar-quote-msg" style="display:none;font-size:16px;color:#F4F1E8;margin-top:8px"></div>
+    <p style="color:#8E897B;font-size:13px;margin:18px 0 0">Prefer to talk? Call <a href="tel:+13466800202" style="color:#E06A4E;text-decoration:none">346-680-0202</a> or email <a href="mailto:quotes@gar-usa.com" style="color:#E06A4E;text-decoration:none">quotes@gar-usa.com</a>.</p>
+  </div>
+  <script>
+(function(){
+  var f=document.getElementById('gar-quote-form'); if(!f) return;
+  var NEEDS=(f.getAttribute('data-needs')||'brass').split(',');
+  var SOURCE=f.getAttribute('data-source')||'gar_feeder';
+  var msg=document.getElementById('gar-quote-msg');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(f.website&&f.website.value){return;}
+    var v=function(n){return (f[n]&&f[n].value?f[n].value.trim():'')||undefined;};
+    var body={contactName:v('contactName'),companyName:v('companyName'),email:v('email'),
+      phone:v('phone'),siteCity:v('siteCity'),siteState:v('siteState'),needs:NEEDS,
+      notes:v('notes'),page:location.pathname,source:SOURCE,website:''};
+    var btn=f.querySelector('button[type=submit]');var t=btn.textContent;btn.disabled=true;btn.textContent='Sending…';
+    fetch('/api/public/range-request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(res){
+        if(res.ok&&res.j&&res.j.reference){
+          f.style.display='none';
+          msg.style.display='block';
+          msg.innerHTML='<strong>Thank you — your reference is '+res.j.reference+'.</strong><br>We\'ll reply within two business days. Keep your reference for your records.';
+        } else { throw new Error(res.j&&res.j.error||'err'); }
+      })
+      .catch(function(){ btn.disabled=false;btn.textContent=t;msg.style.display='block';msg.style.color='#F0A58F';
+        msg.textContent='Something went wrong. Please call 346-680-0202 or email quotes@gar-usa.com.'; });
+  });
+})();
+</script>
+</section>
+
+</body>
+</html>
