@@ -3,6 +3,14 @@ import { join } from 'node:path';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { BY_SLUG, FEEDERS } from '@/lib/feeders';
+import { getSlots, substituteSlots } from '@/lib/cmsCopy';
+import { FEEDER_SLOT_DEFAULTS, pageKeyForSlug } from '@/lib/feeder-slots';
+
+// Render per-request so CMS slot edits in /cms/page-content propagate
+// within 60s (lib/cmsCopy.ts revalidate). Without force-dynamic, Next.js
+// would SSG these from generateStaticParams and bake default copy in.
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 type Params = { slug: string };
 
@@ -15,21 +23,30 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const feeder = BY_SLUG[slug];
   if (!feeder) return {};
   const origin = `https://${feeder.host}`;
+  // CMS can override seo_title + seo_description. Falls back to the
+  // static values in lib/feeders.ts.
+  const slots = await getSlots(pageKeyForSlug(slug), {
+    ...(FEEDER_SLOT_DEFAULTS[slug] || {}),
+    seo_title: feeder.seoTitle,
+    seo_description: feeder.seoDescription,
+  });
+  const title = slots.seo_title || feeder.seoTitle;
+  const description = slots.seo_description || feeder.seoDescription;
   return {
     metadataBase: new URL(origin),
-    title: feeder.seoTitle,
-    description: feeder.seoDescription,
+    title,
+    description,
     alternates: { canonical: '/' },
     openGraph: {
       type: 'website',
       url: origin + '/',
-      title: feeder.seoTitle,
-      description: feeder.seoDescription,
+      title,
+      description,
     },
     twitter: {
       card: 'summary',
-      title: feeder.seoTitle,
-      description: feeder.seoDescription,
+      title,
+      description,
     },
     robots: { index: true, follow: true, googleBot: { index: true, follow: true } },
   };
@@ -71,18 +88,26 @@ export default async function FeederPage({ params }: { params: Promise<Params> }
   const content = await loadFeederHtml(slug);
   if (!content) notFound();
 
+  // Phase 2: load CMS slot overrides and substitute `{{slot}}` placeholders
+  // in the HTML. Defaults live in lib/feeder-slots.ts; CREOS overrides via
+  // /api/public/page-content/gar-feeder.<slug>. Edits in /cms/page-content
+  // propagate within ~60s (lib/cmsCopy.ts revalidate).
+  const slots = await getSlots(pageKeyForSlug(slug), FEEDER_SLOT_DEFAULTS[slug] || {});
+  const resolvedBody = substituteSlots(content.body, slots);
+  const resolvedHeadExtras = substituteSlots(content.headExtras, slots);
+
   return (
     <>
       {/* Preserve the feeder's inline <style> and Google-Fonts link in head */}
       <div
         // eslint-disable-next-line react/no-danger
-        dangerouslySetInnerHTML={{ __html: content.headExtras }}
+        dangerouslySetInnerHTML={{ __html: resolvedHeadExtras }}
         suppressHydrationWarning
         hidden
       />
       <div
         // eslint-disable-next-line react/no-danger
-        dangerouslySetInnerHTML={{ __html: content.body }}
+        dangerouslySetInnerHTML={{ __html: resolvedBody }}
         suppressHydrationWarning
       />
     </>
