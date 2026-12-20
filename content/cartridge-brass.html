@@ -19,6 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Cartridge Brass Recycling","serviceType":"Spent cartridge and range brass sorting, weighing, demil and smelting","description":"Spent cartridge and range brass sorted from steel and aluminum, weighed on certified scales, live rounds demilled in a proprietary popping furnace, and melted in our own Houston smelter. Buy outright or toll.","provider":{"@type":"Organization","name":"G.A. Rittenhouse, LLC","url":"https://gar-usa.com/","telephone":"+1-346-680-0202"},"areaServed":[{"@type":"State","name":"Texas"},{"@type":"State","name":"Louisiana"},{"@type":"State","name":"Mississippi"},{"@type":"State","name":"Alabama"},{"@type":"State","name":"Florida"},{"@type":"Country","name":"United States"}],"url":"https://gar-usa.com/range-brass-recycling/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do you pay for range brass as brass, or mark it down as mixed scrap?","acceptedAnswer":{"@type":"Answer","text":"As brass. We sort the cartridge brass out of the steel and aluminum cases first, weigh each material on certified scales, and pay the brass on its own line — not marked down to whatever is mixed in."}},{"@type":"Question","name":"Do I have to sort the brass before you pick it up?","acceptedAnswer":{"@type":"Answer","text":"No. Spent range brass shows up mixed with steel and aluminum cases, stray projectiles and the occasional live round. We sort it before we price it, so you do not have to."}},{"@type":"Question","name":"What happens if there are live or defective rounds mixed in the brass?","acceptedAnswer":{"@type":"Answer","text":"It is normal — it happens on every range. Loose live and defective rounds are separated and run through our proprietary popping furnace, rendered inert before anything is melted, and you receive a certificate of destruction for them."}},{"@type":"Question","name":"Can I sell the brass outright, or keep ownership and toll it?","acceptedAnswer":{"@type":"Answer","text":"Both. We buy it outright at one price on certified scale tickets, or toll-process it for a fee and return the recovered metal or its value. We can price both and tell you which pays more."}},{"@type":"Question","name":"Do you pick up, and where?","acceptedAnswer":{"@type":"Answer","text":"Yes. We collect from your site — next-day on the Gulf Coast and nationwide by arrangement. G.A. Rittenhouse is a Houston secondary smelter, so your brass goes straight to our own furnace."}},{"@type":"Question","name":"What paperwork do I get?","acceptedAnswer":{"@type":"Answer","text":"Certified scale tickets for every material line, which you keep, plus a certificate of destruction for any live or defective rounds that were demilled."}},{"@type":"Question","name":"Why does selling to a smelter pay more than a brass broker?","acceptedAnswer":{"@type":"Answer","text":"Most brass buyers are a stop on the way to someone else's smelter. We are the smelter — fewer hands between your range and the melt means no broker margin in the middle, which is why we can pay more or charge less."}}]}</script>
 <style>
   :root{
     --bg:#F6F7F9; --white:#FFFFFF; --panel:#EEF1F5; --panel2:#E6EAF0;
@@ -158,6 +159,16 @@
   footer .f-legal{font-family:var(--mono);font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;margin-top:22px;line-height:1.7}
   footer .f-legal a{color:var(--ink2);text-decoration:underline}
 
+  /* faq */
+  .faq .q{border:1px solid var(--line);border-radius:7px;background:var(--white);margin-bottom:12px;overflow:hidden}
+  .faq .q[open]{border-color:var(--line2)}
+  .faq summary{list-style:none;cursor:pointer;padding:20px 24px;font-weight:600;font-size:17.5px;letter-spacing:-.01em;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:16px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-family:var(--mono);font-size:22px;color:var(--blue);font-weight:400;line-height:1}
+  .faq .q[open] summary::after{content:"\2013"}
+  .faq .q .a{padding:0 24px 22px;color:var(--ink2);font-size:15.5px;line-height:1.66}
+  .faq .q .a a{color:var(--blue);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+
   @media(max-width:880px){
     nav.main .navlink{display:none}
     .hero .grid,.edge .grid{grid-template-columns:1fr;gap:34px}
@@ -199,6 +210,7 @@
       <a class="navlink" href="#intake">Intake</a>
       <a class="navlink" href="#edge">No Broker</a>
       <a class="navlink" href="#pay">Buy Or Toll</a>
+      <a class="navlink" href="#faq">FAQ</a>
       <a class="btn btn-blue" href="#quote">Get A Quote</a>
     </nav>
   </div>
@@ -321,6 +333,24 @@
     <div class="box">
       <div class="t">Live rounds in the bucket?</div>
       <p>Normal &mdash; it happens on every range. Flag it on the form. Loaded and defective rounds are separated and run through our <a href="https://gar-usa.com/bullet-popping/">proprietary popping furnace</a> before anything is melted, and you receive a certificate of destruction for them.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker"><span class="sl">04 /</span> Questions</span>
+      <h2>Range brass recycling, answered</h2>
+    </div>
+    <div class="faq">
+      <details class="q"><summary>Do you pay for range brass as brass, or mark it down as mixed scrap?</summary><div class="a">As brass. We sort the cartridge brass out of the steel and aluminum cases first, weigh each material on certified scales, and pay the brass on its own line &mdash; not marked down to whatever&rsquo;s mixed in. <a href="https://gar-usa.com/range-brass-recycling/">See the full range-brass process.</a></div></details>
+      <details class="q"><summary>Do I have to sort the brass before you pick it up?</summary><div class="a">No. Spent range brass shows up mixed with steel and aluminum cases, stray projectiles and the occasional live round. We sort it before we price it, so you don&rsquo;t have to.</div></details>
+      <details class="q"><summary>What happens if there are live or defective rounds mixed in the brass?</summary><div class="a">It&rsquo;s normal &mdash; it happens on every range. Loose live and defective rounds are separated and run through our <a href="https://gar-usa.com/bullet-popping/">proprietary popping furnace</a>, rendered inert before anything is melted, and you receive a certificate of destruction for them.</div></details>
+      <details class="q"><summary>Can I sell the brass outright, or keep ownership and toll it?</summary><div class="a">Both. We buy it outright at one price on certified scale tickets, or toll-process it for a fee and return the recovered metal or its value. We can price both and tell you which pays more.</div></details>
+      <details class="q"><summary>Do you pick up, and where?</summary><div class="a">Yes. We collect from your site &mdash; next-day on the Gulf Coast and nationwide by arrangement. G.A. Rittenhouse is a Houston secondary smelter, so your brass goes straight to our own furnace.</div></details>
+      <details class="q"><summary>What paperwork do I get?</summary><div class="a">Certified scale tickets for every material line, which you keep, plus a certificate of destruction for any live or defective rounds that were demilled.</div></details>
+      <details class="q"><summary>Why does selling to a smelter pay more than a brass broker?</summary><div class="a">Most brass buyers are a stop on the way to someone else&rsquo;s smelter. We are the smelter &mdash; fewer hands between your range and the melt means no broker margin in the middle, which is why we can pay more or charge less. <a href="https://gar-usa.com/shooting-range-cleanup/">We also clean up ranges</a> and <a href="https://gar-usa.com/bullet-popping/">demil live rounds</a>.</div></details>
     </div>
   </div>
 </section>
