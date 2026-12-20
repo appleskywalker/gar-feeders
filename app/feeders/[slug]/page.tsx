@@ -58,10 +58,12 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
  * <head> extras (fonts + inline <style>) so we can inject both into
  * the Next.js shell without clobbering Next's own tags.
  */
-async function loadFeederHtml(slug: string): Promise<{ headExtras: string; body: string } | null> {
+async function loadFeederHtml(slug: string): Promise<{ headExtras: string; jsonLd: string; body: string } | null> {
   try {
     const path = join(process.cwd(), 'content', `${slug}.html`);
     const html = await readFile(path, 'utf-8');
+    const headMatch = html.match(/<head[^>]*>([\s\S]*?)<\/head>/i);
+    const head = headMatch ? headMatch[1] : html;
 
     // Extract <style>...</style> blocks from <head> — preserve the
     // feeder's unique CSS. Also extract Google-Fonts <link> tags.
@@ -71,10 +73,17 @@ async function loadFeederHtml(slug: string): Promise<{ headExtras: string; body:
     for (const m of html.matchAll(styleRe)) headExtras.push(m[0]);
     for (const m of html.matchAll(linkRe))  headExtras.push(m[0]);
 
+    // Re-emit JSON-LD (Service / FAQPage / etc.) from the feeder <head> —
+    // the shell owns <head> via generateMetadata, so without this the
+    // feeder's structured data never reaches the rendered page. Pulled from
+    // the head region only, so body content isn't double-injected.
+    const ldRe = /<script[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/gi;
+    const jsonLd = [...head.matchAll(ldRe)].map(m => m[0]).join('\n');
+
     // Extract <body>...</body>
     const bodyMatch = html.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
     if (!bodyMatch) return null;
-    return { headExtras: headExtras.join('\n'), body: bodyMatch[1] };
+    return { headExtras: headExtras.join('\n'), jsonLd, body: bodyMatch[1] };
   } catch {
     return null;
   }
@@ -95,6 +104,7 @@ export default async function FeederPage({ params }: { params: Promise<Params> }
   const slots = await getSlots(pageKeyForSlug(slug), FEEDER_SLOT_DEFAULTS[slug] || {});
   const resolvedBody = substituteSlots(content.body, slots);
   const resolvedHeadExtras = substituteSlots(content.headExtras, slots);
+  const resolvedJsonLd = substituteSlots(content.jsonLd, slots);
 
   return (
     <>
@@ -105,6 +115,14 @@ export default async function FeederPage({ params }: { params: Promise<Params> }
         suppressHydrationWarning
         hidden
       />
+      {/* Re-emit the feeder's JSON-LD (Service / FAQPage) for crawlers */}
+      {resolvedJsonLd ? (
+        <div
+          // eslint-disable-next-line react/no-danger
+          dangerouslySetInnerHTML={{ __html: resolvedJsonLd }}
+          suppressHydrationWarning
+        />
+      ) : null}
       <div
         // eslint-disable-next-line react/no-danger
         dangerouslySetInnerHTML={{ __html: resolvedBody }}
