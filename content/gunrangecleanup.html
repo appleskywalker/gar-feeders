@@ -406,6 +406,7 @@
           f.style.display='none';
           msg.style.display='block';
           msg.innerHTML='<strong>Thank you — your reference is '+res.j.reference+'.</strong><br>We\'ll reply within two business days. Keep your reference for your records.';
+        if(window.gtag){var isDemil=NEEDS.indexOf('popping')!==-1;window.gtag('event','generate_lead',{form:'feeder_intake',source:SOURCE,needs:NEEDS.join(','),reference:res.j.reference,page:location.pathname,is_demil:isDemil});if(isDemil){window.gtag('event','demil_lead',{source:SOURCE,reference:res.j.reference,page:location.pathname});}}
         } else { throw new Error(res.j&&res.j.error||'err'); }
       })
       .catch(function(){ btn.disabled=false;btn.textContent=t;msg.style.display='block';msg.style.color='#F0A58F';
