@@ -10,6 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Ammunition & Range Metal Recycling","serviceType":"Spent brass, steel, aluminum and lead recovery, demil and smelting","description":"We recycle the whole stream a range leaves behind — spent brass, steel and aluminum cases, lead from berms, and live rounds — picked up, sorted, demilled in our proprietary popping furnace, and melted in our own Houston smelter. Buy outright or toll, on certified scale tickets.","provider":{"@type":"Organization","name":"G.A. Rittenhouse, LLC","url":"https://gar-usa.com/","telephone":"+1-346-680-0202"},"areaServed":[{"@type":"State","name":"Texas"},{"@type":"State","name":"Louisiana"},{"@type":"State","name":"Mississippi"},{"@type":"State","name":"Alabama"},{"@type":"State","name":"Florida"},{"@type":"Country","name":"United States"}],"url":"https://gar-usa.com/range-brass-recycling/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What materials do you actually recycle from a shooting range?","acceptedAnswer":{"@type":"Answer","text":"The whole stream: cartridge brass, steel and aluminum cases, lead recovered from berms and bullet traps, and any live or defective rounds mixed in. We recover every part instead of marking the whole bucket down to its weakest metal."}},{"@type":"Question","name":"Can you recover lead from the berm on the same visit as the brass?","acceptedAnswer":{"@type":"Answer","text":"Yes. While the crew is on site we can pull lead from your berms and bullet traps, so it is one visit and one company from pickup to melt."}},{"@type":"Question","name":"What happens to live or defective rounds mixed into the scrap?","acceptedAnswer":{"@type":"Answer","text":"They are separated and run through our proprietary popping furnace, rendered inert before anything is melted, and you receive a certificate of destruction for them."}},{"@type":"Question","name":"Is there a minimum quantity for a pickup?","acceptedAnswer":{"@type":"Answer","text":"No fixed minimum. We collect on the Gulf Coast usually within a day of scheduling, and nationwide by arrangement for larger loads."}},{"@type":"Question","name":"Do I get paid for the metal, or does recycling cost me?","acceptedAnswer":{"@type":"Answer","text":"You get paid. We buy it outright at one price on certified scale tickets, or toll-process it for a fee and return the recovered metal or its value — we will price both and tell you which pays more."}},{"@type":"Question","name":"How do I know each metal is weighed and priced fairly?","acceptedAnswer":{"@type":"Answer","text":"Every metal is weighed on certified scales and priced on its own line — brass as brass, steel and aluminum separately — and you keep the tickets."}},{"@type":"Question","name":"Do you also take retired range equipment or other scrap metal?","acceptedAnswer":{"@type":"Answer","text":"Yes. We are a Houston secondary smelter — we buy retired equipment and scrap too, resell what has a second life, and melt the rest."}}]}</script>
 <style>
   :root{
     --bg:#E8EBEA;          /* cool concrete */
@@ -129,6 +131,15 @@
   .foot-in{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
   .foot-in img{height:26px;opacity:.9}
   footer a{color:#b9d6ce;text-decoration:none}
+
+  /* faq */
+  .faq .q{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+  .faq summary{list-style:none;cursor:pointer;padding:22px 26px;font-family:'Sora',sans-serif;font-weight:600;font-size:1.12rem;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:16px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-family:'Sora',sans-serif;font-size:1.5rem;color:var(--teal-dk);font-weight:400;line-height:1}
+  .faq .q[open] summary::after{content:"\2013"}
+  .faq .q .a{padding:0 26px 24px;color:var(--muted);font-size:.98rem;line-height:1.66}
+  .faq .q .a a{color:var(--teal-dk);text-decoration:underline;text-underline-offset:3px;font-weight:600}
 
   @media(max-width:860px){
     .hero-grid,.split{grid-template-columns:1fr}
@@ -317,6 +328,23 @@
         <b>Live rounds in the bucket? That&rsquo;s normal.</b>
         <p>Just tell us on the form. Live and defective rounds are separated and run through our popping furnace before anything is melted — and you receive a certificate of destruction for them.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="kicker">Questions</div>
+    <h2>Ammo &amp; range recycling, answered</h2>
+    <div class="faq" style="margin-top:40px">
+      <details class="q"><summary>What materials do you actually recycle from a shooting range?</summary><div class="a">The whole stream: cartridge brass, steel and aluminum cases, lead recovered from berms and bullet traps, and any live or defective rounds mixed in. We recover every part instead of marking the whole bucket down to its weakest metal. <a href="https://gar-usa.com/range-brass-recycling/">See the full process.</a></div></details>
+      <details class="q"><summary>Can you recover lead from the berm on the same visit as the brass?</summary><div class="a">Yes. While the crew is on site we can pull lead from your berms and bullet traps, so it&rsquo;s one visit and one company from pickup to melt. We also handle <a href="https://gar-usa.com/shooting-range-cleanup/">full range cleanup</a>.</div></details>
+      <details class="q"><summary>What happens to live or defective rounds mixed into the scrap?</summary><div class="a">They&rsquo;re separated and run through our <a href="https://gar-usa.com/bullet-popping/">proprietary popping furnace</a>, rendered inert before anything is melted, and you receive a certificate of destruction for them.</div></details>
+      <details class="q"><summary>Is there a minimum quantity for a pickup?</summary><div class="a">No fixed minimum. We collect on the Gulf Coast usually within a day of scheduling, and nationwide by arrangement for larger loads.</div></details>
+      <details class="q"><summary>Do I get paid for the metal, or does recycling cost me?</summary><div class="a">You get paid. We buy it outright at one price on certified scale tickets, or toll-process it for a fee and return the recovered metal or its value &mdash; we&rsquo;ll price both and tell you which pays more.</div></details>
+      <details class="q"><summary>How do I know each metal is weighed and priced fairly?</summary><div class="a">Every metal is weighed on certified scales and priced on its own line &mdash; brass as brass, steel and aluminum separately &mdash; and you keep the tickets.</div></details>
+      <details class="q"><summary>Do you also take retired range equipment or other scrap metal?</summary><div class="a">Yes. We&rsquo;re a Houston secondary smelter &mdash; we buy retired equipment and scrap too, resell what has a second life, and melt the rest.</div></details>
     </div>
   </div>
 </section>

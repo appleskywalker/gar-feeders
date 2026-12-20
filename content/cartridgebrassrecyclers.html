@@ -19,6 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Cartridge Brass Recycling","serviceType":"Spent cartridge and range brass recycling, sorting, demil and smelting","description":"We buy or toll spent range and cartridge brass: pickup, sort brass from steel and aluminum, demil live rounds in our proprietary popping furnace, and melt in our own Houston smelter. Certified scale tickets. Buy outright or toll.","provider":{"@type":"Organization","name":"G.A. Rittenhouse, LLC","url":"https://gar-usa.com/","telephone":"+1-346-680-0202"},"areaServed":[{"@type":"State","name":"Texas"},{"@type":"State","name":"Louisiana"},{"@type":"State","name":"Mississippi"},{"@type":"State","name":"Alabama"},{"@type":"State","name":"Florida"},{"@type":"Country","name":"United States"}],"url":"https://gar-usa.com/range-brass-recycling/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What counts as cartridge brass, and do you take mixed calibers and dirty floor sweepings?","acceptedAnswer":{"@type":"Answer","text":"Yes. Rifle and pistol cases in mixed calibers, buckets, drums or gaylords of floor sweepings, dirt and all. We sort the brass out of the steel, aluminum and debris before we price it."}},{"@type":"Question","name":"Do you buy range brass outright, or only toll-process it?","acceptedAnswer":{"@type":"Answer","text":"Both. We buy it outright at one price on certified scale tickets, or toll-process it for a fee and return the recovered metal or its value. We will price both and tell you which pays more."}},{"@type":"Question","name":"How do you handle live or defective rounds found in the brass?","acceptedAnswer":{"@type":"Answer","text":"Loose live and defective rounds are separated and run through our proprietary popping furnace, rendered inert before anything is melted, with a certificate of destruction issued for them."}},{"@type":"Question","name":"Do you work with ammunition manufacturers, not just ranges?","acceptedAnswer":{"@type":"Answer","text":"Yes. We take rejected cases, off-spec loaded rounds, process scrap and production line clean-outs from manufacturers, alongside range brass from indoor and outdoor ranges, law enforcement and training facilities."}},{"@type":"Question","name":"What makes you different from a scrap yard or a brass broker?","acceptedAnswer":{"@type":"Answer","text":"We own the furnace. Your brass does not pass through a broker on the way to someone else's smelter — it comes to ours in Houston, so there is no broker margin skimmed in the middle."}},{"@type":"Question","name":"How is the brass weighed and priced?","acceptedAnswer":{"@type":"Answer","text":"Every material line is weighed on certified scales and priced on its own — brass as brass, steel and aluminum separately — and you keep the weight tickets."}},{"@type":"Question","name":"Do you provide documentation for law-enforcement or compliance records?","acceptedAnswer":{"@type":"Answer","text":"Yes. Handling is documented from pickup through melt, with certified scale tickets for each line and a certificate of destruction for any live or defective rounds that were demilled."}}]}</script>
 <style>
   :root{
     --green:#154E38; --green-dk:#0F3B2A; --green-2:#1C6246; --green-tint:#E7EFE9;
@@ -150,6 +151,15 @@
   footer .f-legal{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;margin-top:22px;line-height:1.6}
   footer .f-legal a{color:var(--ink2);text-decoration:underline}
 
+  /* faq */
+  .faq .q{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+  .faq summary{list-style:none;cursor:pointer;padding:22px 26px;font-family:var(--disp);font-weight:600;font-size:18px;letter-spacing:-.01em;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:16px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-family:var(--disp);font-size:24px;color:var(--brass-dk);font-weight:400;line-height:1}
+  .faq .q[open] summary::after{content:"\2013"}
+  .faq .q .a{padding:0 26px 24px;color:var(--ink2);font-size:15.5px;line-height:1.66}
+  .faq .q .a a{color:var(--brass-dk);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+
   @media(max-width:880px){
     nav.main .navlink{display:none}
     .hero .grid,.edge .grid{grid-template-columns:1fr;gap:34px}
@@ -190,6 +200,7 @@
       <a class="navlink" href="#edge">Why Us</a>
       <a class="navlink" href="#pay">Buy Or Toll</a>
       <a class="navlink" href="#how">How It Works</a>
+      <a class="navlink" href="#faq">FAQ</a>
       <a class="btn btn-green" href="#quote">Get My Quote</a>
     </nav>
   </div>
@@ -318,6 +329,24 @@
     <div class="box">
       <div class="t">Live rounds in the bucket? Normal.</div>
       <p>It happens on every range. Tell us on the form &mdash; loaded and defective rounds are separated and run through our <a href="https://gar-usa.com/bullet-popping/">proprietary popping furnace</a> before anything is melted, and you receive a certificate of destruction for them.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Questions</span>
+      <h2>Cartridge brass recycling, answered</h2>
+    </div>
+    <div class="faq">
+      <details class="q"><summary>What counts as cartridge brass, and do you take mixed calibers and dirty floor sweepings?</summary><div class="a">Yes. Rifle and pistol cases in mixed calibers, buckets, drums or gaylords of floor sweepings, dirt and all. We sort the brass out of the steel, aluminum and debris before we price it &mdash; <a href="https://gar-usa.com/range-brass-recycling/">here&rsquo;s the full process.</a></div></details>
+      <details class="q"><summary>Do you buy range brass outright, or only toll-process it?</summary><div class="a">Both. We buy it outright at one price on certified scale tickets, or toll-process it for a fee and return the recovered metal or its value. We&rsquo;ll price both and tell you which pays more.</div></details>
+      <details class="q"><summary>How do you handle live or defective rounds found in the brass?</summary><div class="a">Loose live and defective rounds are separated and run through our <a href="https://gar-usa.com/bullet-popping/">proprietary popping furnace</a>, rendered inert before anything is melted, with a certificate of destruction issued for them.</div></details>
+      <details class="q"><summary>Do you work with ammunition manufacturers, not just ranges?</summary><div class="a">Yes. We take rejected cases, off-spec loaded rounds, process scrap and production line clean-outs from manufacturers, alongside range brass from indoor and outdoor ranges, law enforcement and training facilities.</div></details>
+      <details class="q"><summary>What makes you different from a scrap yard or a brass broker?</summary><div class="a">We own the furnace. Your brass doesn&rsquo;t pass through a broker on the way to someone else&rsquo;s smelter &mdash; it comes to ours in Houston, so there&rsquo;s no broker margin skimmed in the middle.</div></details>
+      <details class="q"><summary>How is the brass weighed and priced?</summary><div class="a">Every material line is weighed on certified scales and priced on its own &mdash; brass as brass, steel and aluminum separately &mdash; and you keep the weight tickets.</div></details>
+      <details class="q"><summary>Do you provide documentation for law-enforcement or compliance records?</summary><div class="a">Yes. Handling is documented from pickup through melt, with certified scale tickets for each line and a certificate of destruction for any live or defective rounds that were demilled. We also handle <a href="https://gar-usa.com/shooting-range-cleanup/">full range cleanup</a>.</div></details>
     </div>
   </div>
 </section>
