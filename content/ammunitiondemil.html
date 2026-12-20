@@ -19,6 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Barlow:wght@400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Ammunition Demilitarization","serviceType":"Ammunition demilitarization, inerting, metal recovery and destruction documentation","description":"Live rounds, rejected and off-spec production lots, surplus and dud small-arms ammunition rendered inert in a proprietary furnace, recovered for metal, and documented with a certificate of destruction.","provider":{"@type":"Organization","name":"G.A. Rittenhouse, LLC","url":"https://gar-usa.com/","telephone":"+1-346-680-0202"},"areaServed":[{"@type":"State","name":"Texas"},{"@type":"Country","name":"United States"}],"url":"https://gar-usa.com/bullet-popping/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does ammunition demilitarization mean?","acceptedAnswer":{"@type":"Answer","text":"Demilitarization is permanently rendering ammunition inert so it can no longer fire, then recovering its metal and documenting the destruction. We do it thermally in our own proprietary furnace, with a certificate of destruction for every lot."}},{"@type":"Question","name":"What's the difference between demil and just recycling the brass?","acceptedAnswer":{"@type":"Answer","text":"Brass recycling deals with spent, already-fired cases. Demil deals with live or loaded ordnance that has to be destroyed first — rendered inert before any metal is recovered. We do both, so live rounds mixed in with your brass are handled on the same job."}},{"@type":"Question","name":"Can you destroy a whole rejected or recalled production lot?","acceptedAnswer":{"@type":"Answer","text":"Yes. Off-spec, recalled and QC-failed production ammunition that can't ship is exactly what the furnace was built for — including lots other vendors turn away. A few rounds or a full production run."}},{"@type":"Question","name":"What documentation proves the ammunition was destroyed?","acceptedAnswer":{"@type":"Answer","text":"Every lot leaves with a certificate of destruction — a documented record of disposition from your dock through inerting and recovery to new metal."}},{"@type":"Question","name":"Do you take loaded ammunition, or does it have to be pulled down first?","acceptedAnswer":{"@type":"Answer","text":"We take it loaded. Loaded rounds can't go into a normal melt, which is why most recyclers won't touch them — our furnace renders them inert first, so you don't have to disassemble anything beforehand."}},{"@type":"Question","name":"Who needs ammunition demilitarization?","acceptedAnswer":{"@type":"Answer","text":"Ammunition makers with rejected, recalled or off-spec lots; ranges and clubs with live rounds and duds from the sweepings bucket; law-enforcement and military with surplus, seized or obsolete small-arms stock; and importers and dealers with overstock or unsellable inventory."}},{"@type":"Question","name":"Is the metal recovered and credited back?","acceptedAnswer":{"@type":"Answer","text":"Yes. After inerting, the brass cases and the lead and copper of the projectiles are recovered and sent to our own smelter — with no broker in the middle — and that recovered value is returned to you."}}]}</script>
 <style>
   :root{
     --base:#121418; --base2:#171a1f; --panel:#1d2127; --panel2:#232830;
@@ -127,6 +128,17 @@
   footer .f-legal{font-family:var(--code);color:#716f64;font-size:12px;border-top:1px solid var(--line);padding-top:16px;margin-top:22px;letter-spacing:.02em}
   footer .f-legal a{color:#928f84;text-decoration:underline}
 
+  /* faq */
+  .faq-sec{background:var(--base)}
+  .faq{max-width:880px;margin:0 auto}
+  .faq .q{background:var(--panel);border:1px solid #2c323b;border-left:2px solid var(--brass);border-radius:3px;margin-bottom:12px;overflow:hidden}
+  .faq summary{list-style:none;cursor:pointer;padding:22px 26px;font-family:var(--head);font-weight:600;letter-spacing:.03em;text-transform:uppercase;font-size:18px;color:var(--off);display:flex;justify-content:space-between;align-items:center;gap:16px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-family:var(--code);font-size:24px;color:var(--brass);line-height:1}
+  .faq .q[open] summary::after{content:"\2013"}
+  .faq .q .a{padding:0 26px 24px;color:#bdb9ae;font-size:15px;line-height:1.65}
+  .faq .q .a a{color:var(--brass);text-decoration:underline;text-underline-offset:3px}
+
   @media(max-width:960px){nav.main .navlink{display:none}.plate-grid{grid-template-columns:1fr;gap:28px}.seq .grid{grid-template-columns:1fr 1fr}.op{border-bottom:1px solid var(--line)}.op:nth-child(even){border-right:none}.serve .grid{grid-template-columns:1fr 1fr}.band{background-attachment:scroll}}
   @media(max-width:560px){.seq .grid{grid-template-columns:1fr}.op{border-right:none}.serve .grid{grid-template-columns:1fr}.prow{grid-template-columns:1fr}.brand .by{display:none}}
 </style>
@@ -150,6 +162,7 @@
       <a class="navlink" href="#plate">What We Demil</a>
       <a class="navlink" href="#seq">The Sequence</a>
       <a class="navlink" href="#serve">Who We Serve</a>
+      <a class="navlink" href="#faq">FAQ</a>
       <a class="btn btn-brass" href="#quote">Request Demil</a>
     </nav>
   </div>
@@ -227,6 +240,24 @@
       <div class="scard"><h3>Ranges &amp; Clubs</h3><p>Live rounds and duds from the sweepings bucket and range cleanup.</p></div>
       <div class="scard"><h3>Law Enforcement &amp; Mil</h3><p>Surplus, seized and obsolete small-arms stock needing destruction.</p></div>
       <div class="scard"><h3>Importers &amp; Dealers</h3><p>Overstock and unsellable inventory, documented to destruction.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="faq-sec pad" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">// Questions</span>
+      <h2>Ammunition demil, answered</h2>
+    </div>
+    <div class="faq">
+      <details class="q"><summary>What does ammunition demilitarization mean?</summary><div class="a">Demilitarization is permanently rendering ammunition inert so it can no longer fire, then recovering its metal and documenting the destruction. We do it thermally in our own proprietary furnace, with a certificate of destruction for every lot. <a href="https://gar-usa.com/bullet-popping/">See the process.</a></div></details>
+      <details class="q"><summary>What&rsquo;s the difference between demil and just recycling the brass?</summary><div class="a">Brass recycling deals with spent, already-fired cases. Demil deals with live or loaded ordnance that has to be destroyed first &mdash; rendered inert before any metal is recovered. We do both, so live rounds mixed in with your <a href="https://gar-usa.com/range-brass-recycling/">brass</a> are handled on the same job.</div></details>
+      <details class="q"><summary>Can you destroy a whole rejected or recalled production lot?</summary><div class="a">Yes. Off-spec, recalled and QC-failed production ammunition that can&rsquo;t ship is exactly what the furnace was built for &mdash; including lots other vendors turn away. A few rounds or a full production run.</div></details>
+      <details class="q"><summary>What documentation proves the ammunition was destroyed?</summary><div class="a">Every lot leaves with a certificate of destruction &mdash; a documented record of disposition from your dock through inerting and recovery to new metal.</div></details>
+      <details class="q"><summary>Do you take loaded ammunition, or does it have to be pulled down first?</summary><div class="a">We take it loaded. Loaded rounds can&rsquo;t go into a normal melt, which is why most recyclers won&rsquo;t touch them &mdash; our furnace renders them inert first, so you don&rsquo;t have to disassemble anything beforehand.</div></details>
+      <details class="q"><summary>Who needs ammunition demilitarization?</summary><div class="a">Ammunition makers with rejected, recalled or off-spec lots; ranges and clubs with live rounds and duds from the sweepings bucket; law-enforcement and military with surplus, seized or obsolete small-arms stock; and importers and dealers with overstock or unsellable inventory.</div></details>
+      <details class="q"><summary>Is the metal recovered and credited back?</summary><div class="a">Yes. After inerting, the brass cases and the lead and copper of the projectiles are recovered and sent to our own smelter &mdash; with no broker in the middle &mdash; and that recovered value is returned to you.</div></details>
     </div>
   </div>
 </section>

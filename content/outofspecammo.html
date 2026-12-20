@@ -10,6 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Rubik:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Out-of-Spec Ammunition Destruction","serviceType":"Out-of-tolerance, recalled and rejected ammunition demilitarization and metal recovery","description":"Out-of-spec, out-of-tolerance and recalled loaded small-arms ammunition rendered inert in a proprietary popping furnace, with brass, lead and copper recovered and recycled and a certificate of destruction for every lot.","provider":{"@type":"Organization","name":"G.A. Rittenhouse, LLC","url":"https://gar-usa.com/","telephone":"+1-346-680-0202"},"areaServed":[{"@type":"State","name":"Texas"},{"@type":"Country","name":"United States"}],"url":"https://gar-usa.com/bullet-popping/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does out of spec mean for ammunition?","acceptedAnswer":{"@type":"Answer","text":"A loaded round that measured outside tolerance at QC — overpressure, dimensional or load-weight failures that disqualify the lot — along with recalled runs and defective loaded rounds."}},{"@type":"Question","name":"Can out-of-spec rounds just be sold at a discount or reworked?","acceptedAnswer":{"@type":"Answer","text":"No. A round outside spec can't be sold safely and can't be melted as-is. Destroying it and documenting the destruction keeps it from re-entering the stream, which is the whole point of a controlled disposition."}},{"@type":"Question","name":"Do you take an entire recalled production run?","acceptedAnswer":{"@type":"Answer","text":"Yes. We take the full lot — a pallet, a bucket or a complete rejected run — and document its destruction."}},{"@type":"Question","name":"Why can't out-of-spec loaded rounds just be recycled normally?","acceptedAnswer":{"@type":"Answer","text":"Loaded rounds can't go into a melt, so most recyclers turn them away. We designed and built a proprietary popping furnace that renders each round inert before any metal is recovered."}},{"@type":"Question","name":"Do I get documentation the lot was destroyed?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every lot receives a certificate of destruction — a clean record of where your rounds went, from measured-outside-spec through inerting to recovered metal."}},{"@type":"Question","name":"Is the metal recovered and credited?","acceptedAnswer":{"@type":"Answer","text":"Yes. The brass cases and the lead and copper of the projectiles are recovered and sent to our own smelter, and that value is credited against the job or paid to you, depending on the volume."}},{"@type":"Question","name":"What do you need from me to start?","acceptedAnswer":{"@type":"Answer","text":"Tell us what you have — type, condition and rough quantity. We'll confirm the material, the disposition and the certificate. We operate on the Gulf Coast and nationwide."}}]}</script>
 <style>
   :root{
     --bg:#121014; --panel:#1A1820; --panel2:#201D28; --ink:#ECEAF0; --mut:#8E8A98;
@@ -108,6 +110,15 @@
   footer img{height:24px;opacity:.9}
   footer .fl{max-width:42em}
   footer a{color:#B3ACC4;font-weight:600}
+
+  /* faq */
+  .faq .q{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--vio);border-radius:8px;margin-bottom:12px;overflow:hidden}
+  .faq summary{list-style:none;cursor:pointer;padding:20px 24px;font-family:"Chakra Petch",sans-serif;font-weight:600;font-size:17.5px;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:16px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-family:"Space Mono",monospace;font-size:20px;color:var(--vio-br);line-height:1}
+  .faq .q[open] summary::after{content:"\2013"}
+  .faq .q .a{padding:0 24px 22px;color:var(--mut);font-size:15px;line-height:1.62}
+  .faq .q .a a{color:var(--vio-br);text-decoration:underline;text-underline-offset:3px;font-weight:600}
 
   @media(max-width:880px){
     .grid4{grid-template-columns:1fr 1fr}
@@ -208,6 +219,24 @@
       <div class="w"><h3>Nothing live is melted</h3><p>Popping happens before smelting, every time. It's the reason we designed our own furnace.</p></div>
       <div class="w"><h3>You get paid for the metal</h3><p>Popped rounds still hold brass, lead and copper. That value is credited against the job or paid to you.</p></div>
       <div class="w"><h3>Documented destruction</h3><p>Every lot gets a certificate of destruction — a clean record of where your rounds went.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Questions</span>
+      <h2>Out-of-spec destruction, answered</h2>
+    </div>
+    <div class="faq">
+      <details class="q"><summary>What does &ldquo;out of spec&rdquo; mean for ammunition?</summary><div class="a">A loaded round that measured outside tolerance at QC &mdash; overpressure, dimensional or load-weight failures that disqualify the lot &mdash; along with recalled runs and defective loaded rounds.</div></details>
+      <details class="q"><summary>Can out-of-spec rounds just be sold at a discount or reworked?</summary><div class="a">No. A round outside spec can&rsquo;t be sold safely and can&rsquo;t be melted as-is. Destroying it and documenting the destruction keeps it from re-entering the stream, which is the whole point of a controlled disposition.</div></details>
+      <details class="q"><summary>Do you take an entire recalled production run?</summary><div class="a">Yes. We take the full lot &mdash; a pallet, a bucket or a complete rejected run &mdash; and document its destruction.</div></details>
+      <details class="q"><summary>Why can&rsquo;t out-of-spec loaded rounds just be recycled normally?</summary><div class="a">Loaded rounds can&rsquo;t go into a melt, so most recyclers turn them away. We designed and built a <a href="https://gar-usa.com/bullet-popping/">proprietary popping furnace</a> that renders each round inert before any metal is recovered.</div></details>
+      <details class="q"><summary>Do I get documentation the lot was destroyed?</summary><div class="a">Yes. Every lot receives a certificate of destruction &mdash; a clean record of where your rounds went, from measured-outside-spec through inerting to recovered metal.</div></details>
+      <details class="q"><summary>Is the metal recovered and credited?</summary><div class="a">Yes. The brass cases and the lead and copper of the projectiles are recovered and sent to our own smelter, and that value is credited against the job or paid to you, depending on the volume.</div></details>
+      <details class="q"><summary>What do you need from me to start?</summary><div class="a">Tell us what you have &mdash; type, condition and rough quantity. We&rsquo;ll confirm the material, the disposition and the certificate. We operate on the Gulf Coast and nationwide.</div></details>
     </div>
   </div>
 </section>

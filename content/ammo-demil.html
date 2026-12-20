@@ -19,6 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500;1,9..144,600&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Ammo Demil — Ammunition Demilitarization","serviceType":"Ammunition destruction, demilitarization, metal recovery and destruction documentation","description":"Live rounds, rejected and off-spec production lots, surplus and dud small-arms ammunition destroyed, recovered for metal, and documented with a certificate of destruction.","provider":{"@type":"Organization","name":"G.A. Rittenhouse, LLC","url":"https://gar-usa.com/","telephone":"+1-346-680-0202"},"areaServed":[{"@type":"State","name":"Texas"},{"@type":"Country","name":"United States"}],"url":"https://gar-usa.com/bullet-popping/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What exactly is ammo demil?","acceptedAnswer":{"@type":"Answer","text":"Plainly put, it is ammunition destroyed so it can never fire again — rendered inert, recovered for its metal, and put on the record with a certificate of destruction. One company from your dock to new metal."}},{"@type":"Question","name":"Will I get proof it was actually destroyed?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every lot leaves with a certificate of destruction, documenting the chain from your dock through inerting and metal recovery — a record of where your rounds went."}},{"@type":"Question","name":"Do you take the dirty mixed bucket, or does it need sorting first?","acceptedAnswer":{"@type":"Answer","text":"We take it unsorted and dirty. Loaded rounds are separated out of the mixed material by hand and by process — it is exactly the lot other recyclers turn away, and we don't."}},{"@type":"Question","name":"How small or large a quantity will you take?","acceptedAnswer":{"@type":"Answer","text":"A handful of rounds from a sweepings bucket or a full rejected production run. There is no need to pre-sort or pull anything down first."}},{"@type":"Question","name":"What does ammo demil cost?","acceptedAnswer":{"@type":"Answer","text":"It depends on the volume, type and condition of what you have. Because we recover and recycle the metal in our own smelter, that recovered value offsets the cost — we will quote it both as an outright buy and as toll processing and tell you which works out better."}},{"@type":"Question","name":"How does the ammunition get to you safely?","acceptedAnswer":{"@type":"Answer","text":"Tell us what you have and we will walk you through a safe, documented handoff. We operate on the Gulf Coast and nationwide."}},{"@type":"Question","name":"Can you demil non-small-arms ordnance?","acceptedAnswer":{"@type":"Answer","text":"Our furnace and process are built for small-arms ammunition. If you have something outside that, tell us what it is and we will say plainly whether it is in scope or point you in the right direction."}}]}</script>
 <style>
   :root{
     --paper:#F4F1E8; --paper2:#ECE7DA; --card:#FBFAF5;
@@ -131,6 +132,15 @@
   footer .f-legal{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;margin-top:22px;line-height:1.6}
   footer .f-legal a{color:var(--ink2);text-decoration:underline}
 
+  /* faq */
+  .faq .q{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--red);margin-bottom:12px;overflow:hidden}
+  .faq summary{list-style:none;cursor:pointer;padding:22px 26px;font-family:var(--sans);font-weight:700;font-size:18px;letter-spacing:-.01em;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:16px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-family:var(--sans);font-size:24px;color:var(--red);font-weight:700;line-height:1}
+  .faq .q[open] summary::after{content:"\2013"}
+  .faq .q .a{padding:0 26px 24px;color:var(--ink2);font-size:15.5px;line-height:1.62}
+  .faq .q .a a{color:var(--red);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+
   @media(max-width:880px){
     nav.main .navlink{display:none}
     .hero .grid,.feat .grid{grid-template-columns:1fr;gap:34px}
@@ -171,6 +181,7 @@
       <a class="navlink" href="#take">What We Take</a>
       <a class="navlink" href="#how">How It Works</a>
       <a class="navlink" href="#who">Who We Serve</a>
+      <a class="navlink" href="#faq">FAQ</a>
       <a class="btn btn-red" href="#quote">Get A Quote</a>
     </nav>
   </div>
@@ -268,6 +279,27 @@
       <div class="item"><div class="b">B</div><div><h3>Ranges &amp; shooting clubs</h3><p>Live rounds and duds out of the sweepings bucket and range cleanup.</p></div></div>
       <div class="item"><div class="b">C</div><div><h3>Law enforcement &amp; military</h3><p>Surplus, seized and obsolete small-arms stock needing destruction.</p></div></div>
       <div class="item"><div class="b">D</div><div><h3>Importers &amp; dealers</h3><p>Overstock and unsellable inventory, destroyed and documented.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow"><span class="n">05 /</span>The Questions</span>
+        <h2 style="margin-top:10px">Ammo demil, answered</h2>
+      </div>
+      <p class="lead">Plain answers before you pick up the phone.</p>
+    </div>
+    <div class="faq" style="margin-top:28px">
+      <details class="q"><summary>What exactly is ammo demil?</summary><div class="a">Plainly put, it&rsquo;s ammunition destroyed so it can never fire again &mdash; rendered inert, recovered for its metal, and put on the record with a certificate of destruction. One company from your dock to new metal. <a href="https://gar-usa.com/bullet-popping/">See the process.</a></div></details>
+      <details class="q"><summary>Will I get proof it was actually destroyed?</summary><div class="a">Yes. Every lot leaves with a certificate of destruction, documenting the chain from your dock through inerting and metal recovery &mdash; a record of where your rounds went.</div></details>
+      <details class="q"><summary>Do you take the dirty mixed bucket, or does it need sorting first?</summary><div class="a">We take it unsorted and dirty. Loaded rounds are separated out of the mixed material by hand and by process &mdash; it&rsquo;s exactly the lot other recyclers turn away, and we don&rsquo;t.</div></details>
+      <details class="q"><summary>How small or large a quantity will you take?</summary><div class="a">A handful of rounds from a sweepings bucket or a full rejected production run. There&rsquo;s no need to pre-sort or pull anything down first.</div></details>
+      <details class="q"><summary>What does ammo demil cost?</summary><div class="a">It depends on the volume, type and condition of what you have. Because we recover and recycle the metal in our own smelter, that recovered value offsets the cost &mdash; we&rsquo;ll quote it both as an outright buy and as toll processing and tell you which works out better.</div></details>
+      <details class="q"><summary>How does the ammunition get to you safely?</summary><div class="a">Tell us what you have and we&rsquo;ll walk you through a safe, documented handoff. We operate on the Gulf Coast and nationwide.</div></details>
+      <details class="q"><summary>Can you demil non-small-arms ordnance?</summary><div class="a">Our furnace and process are built for small-arms ammunition. If you have something outside that, tell us what it is and we&rsquo;ll say plainly whether it&rsquo;s in scope or point you in the right direction.</div></details>
     </div>
   </div>
 </section>
